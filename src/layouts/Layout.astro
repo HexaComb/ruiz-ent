@@ -6,16 +6,22 @@ import FloatingCallButton from '../components/FloatingCallButton.astro';
 import { siteUrl, canonicalPath, organizationSchema, serializeSchema } from '../lib/seo';
 import '../styles/global.css';
 import '../styles/trade-motion.css';
+import { HOLIDAY_THEME, snowdriftPath } from '../lib/holiday';
+import holidayCss from '../styles/holiday.css?raw';
+import holidayHomeCss from '../styles/holiday-home.css?raw';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
   structuredData?: Record<string, unknown>[];
+  /** Homepage only: adds the holiday greeting font and homepage holiday styles. */
+  holidayHome?: boolean;
 }
 
 const {
   noindex = false,
+  holidayHome = false,
   structuredData = [],
   title = "General Engineering Contractor | Ruiz Family Enterprises | Central Valley",
   description = "Kingsburg-based general engineering contractor serving Fresno, Madera, Visalia, Fowler and Hanford, with concrete and masonry for homes and businesses."
@@ -32,7 +38,7 @@ const schema = { "@context": "https://schema.org", "@graph": [organizationSchema
 ---
 
 <!doctype html>
-<html lang="en" data-analytics-path={noindex ? "/" : pagePath}>
+<html lang="en" class={HOLIDAY_THEME ? "theme-christmas" : undefined} data-analytics-path={noindex ? "/" : pagePath}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -104,6 +110,14 @@ const schema = { "@context": "https://schema.org", "@graph": [organizationSchema
     <!-- Preconnect Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {HOLIDAY_THEME && <style is:inline set:html={holidayCss} />}
+    {HOLIDAY_THEME && holidayHome && <style is:inline set:html={holidayHomeCss} />}
+    {HOLIDAY_THEME && holidayHome && (
+      <>
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+        <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" /></noscript>
+      </>
+    )}
 
     <!-- JSON-LD Structured Data -->
     {!noindex && <script type="application/ld+json" set:html={serializeSchema(schema)} />}
@@ -112,13 +126,13 @@ const schema = { "@context": "https://schema.org", "@graph": [organizationSchema
     <!-- Skip to main content for accessibility -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <Header />
+    <Header holiday={HOLIDAY_THEME} />
 
     <main id="main-content">
       <slot />
     </main>
 
-    <Footer />
+    <Footer holiday={HOLIDAY_THEME} snowdriftPath={snowdriftPath} />
     <FloatingCallButton />
 
     <script>

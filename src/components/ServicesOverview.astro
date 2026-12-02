@@ -3,6 +3,8 @@
 // Service carousel with architectural underline tabs and consistent card sizing.
 // No pills, no status lights, no arbitrary numbering.
 import Section from './Section.astro';
+import { HOLIDAY_THEME } from '../lib/holiday';
+import HolidayHolly from './holiday/HolidayHolly.astro';
 import { Image } from 'astro:assets';
 import concreteImage from '../../public/images/services/custom-home-concrete-pour.jpg';
 import sidewalkImage from '../../public/images/engineering/flow/photo-1528.webp';
@@ -86,6 +88,7 @@ const services = [
       General Engineering in the Central Valley
     </h2>
     <p class="section-subtitle centered">We are a general engineering contractor with concrete and masonry specialties, serving industrial, commercial, residential and custom projects. Our family brings three generations of trade experience and a personal standard of care to work across the Central Valley.</p>
+    {HOLIDAY_THEME && <HolidayHolly />}
   </div>
 
   <div class="services-directory stack stack--lg" aria-label="All services">

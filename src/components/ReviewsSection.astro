@@ -1,4 +1,7 @@
 ---
+import { HOLIDAY_THEME } from '../lib/holiday';
+import HolidayOrnaments from './holiday/HolidayOrnaments.astro';
+import HolidaySnow from './holiday/HolidaySnow.astro';
 const sourceUrl = 'https://www.google.com/search?q=Ruiz+Family+Enterprises+(Masonry+%26+Concrete)&kgmid=/g/11rfx1w504#lrd=0x8094f17f0cb85e9b:0x2af642e84369a1e6,1,,,,';
 const reviews = [
   {
@@ -36,6 +39,8 @@ const initials = (author: string) => author.split(' ').map((part) => part[0]).sl
 ---
 
 <section class="section section--dark reviews-section" id="reviews" aria-labelledby="reviews-heading">
+  {HOLIDAY_THEME && <HolidaySnow />}
+  {HOLIDAY_THEME && <HolidayOrnaments />}
   <div class="container">
     <div class="reviews-header grid-2">
       <h2 class="section-title on-dark" id="reviews-heading">

@@ -1,0 +1,9 @@
+---
+// CSS-only falling snow. Sits behind section content (or above the hero media).
+interface Props {
+  variant?: 'hero' | 'band' | 'section';
+}
+const { variant = 'section' } = Astro.props;
+---
+
+<div class={`holiday-snow holiday-snow--${variant}`} aria-hidden="true"></div>

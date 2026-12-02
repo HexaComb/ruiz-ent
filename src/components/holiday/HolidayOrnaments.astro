@@ -1,0 +1,18 @@
+---
+// Three glowing ornaments hanging from the top-right of a dark section.
+const ornaments = [
+  { drop: 70, size: 40, color: '#ea580c', dark: '#96350f', glow: 'rgba(234, 88, 12, 0.4)' },
+  { drop: 130, size: 30, color: '#fbbf24', dark: '#b45309', glow: 'rgba(251, 191, 36, 0.4)' },
+  { drop: 40, size: 46, color: '#2563eb', dark: '#7f1d1d', glow: 'rgba(59, 130, 246, 0.4)' },
+];
+---
+
+<div class="holiday-ornaments" aria-hidden="true">
+  {ornaments.map((o) => (
+    <span class="holiday-ornament" style={`--drop: ${o.drop}px; --size: ${o.size}px; --color: ${o.color}; --dark: ${o.dark}; --glow: ${o.glow}`}>
+      <span class="holiday-ornament__string"></span>
+      <span class="holiday-ornament__cap"></span>
+      <span class="holiday-ornament__ball"></span>
+    </span>
+  ))}
+</div>

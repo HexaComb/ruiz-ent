@@ -2,6 +2,9 @@
 // Ruiz Family Enterprises - Site Footer Component
 import { serviceAreas, serviceAreaPath } from '../data/service-areas';
 import { estimateHref } from '../lib/service-navigation';
+// Holiday markup is inlined and its data comes from Layout (no extra imports),
+// so the off state builds identically.
+const { holiday = false, snowdriftPath = '' } = Astro.props as { holiday?: boolean; snowdriftPath?: string };
 // Keep homepage anchors local, but make shared navigation usable on error pages.
 const homePath = Astro.url.pathname === "/" ? "" : "/";
 const estimateLink = estimateHref(Astro.url.pathname);
@@ -17,6 +20,11 @@ const estimateLink = estimateHref(Astro.url.pathname);
 
 <!-- Site Footer -->
 <footer class="site-footer" id="contact">
+  {holiday && (
+    <svg class="holiday-snowdrift" aria-hidden="true" viewBox="0 0 1440 24" preserveAspectRatio="none">
+      <path d={snowdriftPath} fill="currentColor" />
+    </svg>
+  )}
   <div class="container">
     <div class="footer-top">
       <!-- Brand & Mission Column -->
@@ -34,6 +42,7 @@ const estimateLink = estimateHref(Astro.url.pathname);
         </a>
 
         <p class="footer-mission-p">A family-led general engineering contractor serving the Central Valley. Three generations of trade experience, with concrete and masonry specialties and care for every project.</p>
+        {holiday && <p class="holiday-footer-line">Happy holidays from the whole Ruiz crew.</p>}
 
         <div class="footer-social-row">
           <a

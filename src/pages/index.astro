@@ -11,11 +11,15 @@ import ProcessSection from '../components/ProcessSection.astro';
 import ReviewsSection from '../components/ReviewsSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import QuoteBuilder from '../components/QuoteBuilder.astro';
+import HolidayGreeting from '../components/holiday/HolidayGreeting.astro';
+import { HOLIDAY_THEME } from '../lib/holiday';
 ---
 
-<Layout>
+<Layout holidayHome={HOLIDAY_THEME}>
   <!-- Hero Section -->
   <HeroBanner />
+
+  {HOLIDAY_THEME && <HolidayGreeting />}
 
   <!-- Core Trade Services Overview -->
   <ServicesOverview />

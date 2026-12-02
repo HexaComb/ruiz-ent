@@ -1,6 +1,13 @@
 ---
 // Ruiz Family Enterprises - Site Header & Navigation
 import { estimateHref } from '../lib/service-navigation';
+// Holiday markup is inlined (no extra imports) so the off state builds identically.
+const { holiday = false } = Astro.props as { holiday?: boolean };
+const holidayBulbs = holiday ? Array.from({ length: 18 }, (_, i) => ({
+  color: ['#f97316', '#22c55e', '#fbbf24', '#3b82f6', '#ef4444'][i % 5],
+  tilt: [-6, 4, -3, 7, -5, 3][i % 6],
+  delay: (((i * 7) % 10) / 3.3).toFixed(2),
+})) : [];
 // Keep homepage anchors local, but make shared navigation usable on error pages.
 const homePath = Astro.url.pathname === "/" ? "" : "/";
 const estimateLink = estimateHref(Astro.url.pathname);
@@ -15,6 +22,8 @@ const estimateLink = estimateHref(Astro.url.pathname);
       <span class="license-classes-full">General Engineering · Concrete · Masonry</span>
       <span class="license-classes-compact" aria-hidden="true">Engineering · Concrete · Masonry</span>
     </div>
+
+    {holiday && <span class="holiday-topbar-line">Merry Christmas from the Ruiz family</span>}
 
     <div class="top-bar-contact">
       <span class="top-bar-area">Central Valley</span>
@@ -119,6 +128,26 @@ const estimateLink = estimateHref(Astro.url.pathname);
       </div>
     </div>
   </div>
+
+  {holiday && (
+    <div class="holiday-lights" aria-hidden="true">
+      {holidayBulbs.map((bulb) => (
+        <div class="holiday-light" style={`--bulb: ${bulb.color}; --tilt: ${bulb.tilt}deg; --delay: ${bulb.delay}s`}>
+          <svg class="holiday-light__wire" viewBox="0 0 100 16" preserveAspectRatio="none">
+            <path d="M0 1 Q50 26 100 1" vector-effect="non-scaling-stroke" />
+          </svg>
+          <span class="holiday-light__bulb">
+            <span class="holiday-light__socket"></span>
+            <svg class="holiday-light__glass" width="12" height="18" viewBox="0 0 12 18">
+              <path d="M6 0C2.5 0 0 2.6 0 6.5 0 11 3.4 15.4 6 18c2.6-2.6 6-7 6-11.5C12 2.6 9.5 0 6 0z" fill="currentColor" />
+              <ellipse cx="4" cy="5.5" rx="1.6" ry="2.8" fill="#ffffff" opacity="0.55" />
+            </svg>
+            <span class="holiday-light__glow"></span>
+          </span>
+        </div>
+      ))}
+    </div>
+  )}
 </header>
 
 <style>
