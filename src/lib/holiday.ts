@@ -1,12 +1,12 @@
 // Seasonal Christmas skin. This is the only switch: set it to false and the
 // site builds byte-for-byte as it does outside the holidays (no class, markup,
 // styles or font request). Everything it controls lives in
-// src/components/holiday/, src/styles/holiday.css and the HOLIDAY_THEME
+// src/components/holiday/, src/styles/holiday*.css and the HOLIDAY_THEME
 // blocks in the components that import this file.
 //
 // Header and Footer render on every page. Adding any import to them changes
 // how Astro orders page styles even with the flag off, so Layout passes the
-// flag to them as a `holiday` prop and their markup is inlined.
+// flag (and Footer's snowdrift path) to them as props and their markup is inlined.
 export const HOLIDAY_THEME = true;
 
 export const snowdriftPath =

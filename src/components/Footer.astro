@@ -2,8 +2,9 @@
 // Ruiz Family Enterprises - Site Footer Component
 import { serviceAreas, serviceAreaPath } from '../data/service-areas';
 import { estimateHref } from '../lib/service-navigation';
-// Holiday markup is inlined (no extra imports) so the off state builds identically.
-const { holiday = false } = Astro.props as { holiday?: boolean };
+// Holiday markup is inlined and its data comes from Layout (no extra imports),
+// so the off state builds identically.
+const { holiday = false, snowdriftPath = '' } = Astro.props as { holiday?: boolean; snowdriftPath?: string };
 // Keep homepage anchors local, but make shared navigation usable on error pages.
 const homePath = Astro.url.pathname === "/" ? "" : "/";
 const estimateLink = estimateHref(Astro.url.pathname);
@@ -21,7 +22,7 @@ const estimateLink = estimateHref(Astro.url.pathname);
 <footer class="site-footer" id="contact">
   {holiday && (
     <svg class="holiday-snowdrift" aria-hidden="true" viewBox="0 0 1440 24" preserveAspectRatio="none">
-      <path d="M0 24V14C40 6 90 4 140 10S240 18 300 12 420 2 500 8 620 18 700 12 830 3 920 9 1040 17 1120 11 1250 3 1330 8 1410 14 1440 12V24Z" fill="currentColor" />
+      <path d={snowdriftPath} fill="currentColor" />
     </svg>
   )}
   <div class="container">
