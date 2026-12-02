@@ -2,9 +2,12 @@
 // Ruiz Family Enterprises - Interactive Quote Builder & Estimate Form Component (Polished per Impeccable guidelines)
 interface Props { defaultProjectType?: string; defaultCity?: string; }
 const { defaultProjectType = 'Concrete Flatwork & Finishes', defaultCity = '' } = Astro.props;
+import { HOLIDAY_THEME } from '../lib/holiday';
+import HolidaySnow from './holiday/HolidaySnow.astro';
 ---
 
 <section class="section section--dark estimate-cta-section" id="quote-builder" aria-labelledby="quote-heading">
+  {HOLIDAY_THEME && <HolidaySnow />}
   <div class="container">
     <div class="estimate-layout-grid">
       <!-- Left Column: Value Proposition & Direct Contact -->

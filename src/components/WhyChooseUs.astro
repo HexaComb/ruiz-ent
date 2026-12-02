@@ -1,4 +1,7 @@
 ---
+import { HOLIDAY_THEME } from '../lib/holiday';
+import HolidaySnow from './holiday/HolidaySnow.astro';
+
 const pillars = [
   { title: "Three Generations", desc: "The trade runs in the family, passed from father and grandfather to the next generation." },
   { title: "Hands-on Team", desc: "From planning through the final walkthrough, our team stays close to the work." },
@@ -8,6 +11,7 @@ const pillars = [
 ---
 
 <section class="section section--dark family-story" id="our-story" aria-labelledby="why-heading">
+  {HOLIDAY_THEME && <HolidaySnow />}
   <div class="container stack stack--2xl">
     <div class="story-layout">
       <figure class="founders-photo stack stack--md">

@@ -1,0 +1,20 @@
+---
+// Seasonal greeting band shown after the services ticker. No headings, so the
+// page outline is identical with the holiday theme on or off.
+import HolidaySnow from './HolidaySnow.astro';
+---
+
+<section class="section section--compact holiday-greeting" aria-label="Holiday greeting">
+  <HolidaySnow variant="band" />
+  <svg class="holiday-garland" aria-hidden="true" viewBox="0 0 1440 40" preserveAspectRatio="none">
+    <path d="M0 0H1440V10C1380 34 1320 34 1260 10S1140 34 1080 10 960 34 900 10 780 34 720 10 600 34 540 10 420 34 360 10 240 34 180 10 60 34 0 10Z" fill="#14532d" />
+    <path d="M0 10C60 34 120 34 180 10S300 34 360 10 480 34 540 10 660 34 720 10 840 34 900 10 1020 34 1080 10 1200 34 1260 10 1380 34 1440 10" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="container holiday-greeting__inner">
+    <p class="holiday-greeting__script">Merry Christmas</p>
+    <div class="holiday-greeting__copy stack stack--sm">
+      <p>From three generations of the Ruiz family to yours. Thank you for trusting us with your homes and job sites this year.</p>
+      <a class="holiday-greeting__link" href="tel:+15592441922">Book a free estimate: (559) 244-1922</a>
+    </div>
+  </div>
+</section>

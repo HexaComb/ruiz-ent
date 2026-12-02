@@ -2,6 +2,10 @@
 import { Image, getImage } from 'astro:assets';
 import heroImage from '../assets/hero/hero-custom-home-pour.jpg';
 import mobileHeroImage from '../assets/hero/hero-custom-home-pour-mobile.webp';
+import { HOLIDAY_THEME } from '../lib/holiday';
+import HolidaySnow from './holiday/HolidaySnow.astro';
+import HolidaySnowdrift from './holiday/HolidaySnowdrift.astro';
+import HolidaySnowflake from './holiday/HolidaySnowflake.astro';
 
 // Remove only the sides that portrait phones already crop away. The lossless
 // source retains the original's 54% horizontal focal point and full height.
@@ -52,6 +56,7 @@ const services = [
     </video>
     <div class="hero-scrim"></div>
   </div>
+  {HOLIDAY_THEME && <HolidaySnow variant="hero" />}
 
   <div class="container hero-container">
     <div class="hero-copy-block stack stack--lg">
@@ -100,6 +105,7 @@ const services = [
 
 <!-- Published masonry and concrete services -->
 <div class="hero-sectors-bar" aria-label="Masonry and concrete services">
+    {HOLIDAY_THEME && <HolidaySnowdrift />}
     <div class="sectors-bar-inner">
       <div class="sectors-lead">
         <span class="lead-label">Services:</span>
@@ -112,14 +118,14 @@ const services = [
           {services.map((service) => (
             <div class="sector-entry">
               <span class="sector-name">{service}</span>
-              <span class="sector-sep" aria-hidden="true">&bull;</span>
+              <span class="sector-sep" aria-hidden="true">{HOLIDAY_THEME ? <HolidaySnowflake /> : <Fragment>&bull;</Fragment>}</span>
             </div>
           ))}
           <!-- Set 2 (Duplicated for seamless continuous scroll) -->
           {services.map((service) => (
             <div class="sector-entry" aria-hidden="true">
               <span class="sector-name">{service}</span>
-              <span class="sector-sep">&bull;</span>
+              <span class="sector-sep">{HOLIDAY_THEME ? <HolidaySnowflake /> : <Fragment>&bull;</Fragment>}</span>
             </div>
           ))}
         </div>

@@ -1,4 +1,7 @@
 ---
+import { HOLIDAY_THEME } from '../lib/holiday';
+import HolidayBow from './holiday/HolidayBow.astro';
+import HolidaySnow from './holiday/HolidaySnow.astro';
 // Ruiz Family Enterprises - 4-Step Build Process Component (Polished per Impeccable guidelines)
 const steps = [
   {
@@ -53,6 +56,7 @@ const steps = [
     <div class="process-steps-grid">
       {steps.map((s) => (
         <article class="process-step-card reveal-on-scroll">
+          {HOLIDAY_THEME && <HolidayBow />}
           <div class="step-header">
             <span class="step-phase">{s.phase}</span>
           </div>
@@ -76,9 +80,10 @@ const steps = [
 
     <!-- Process Bottom Action -->
     <div class="process-cta-banner">
+      {HOLIDAY_THEME && <HolidaySnow />}
       <div class="banner-text">
         <h3 class="banner-title">Let’s plan a space you will be proud of.</h3>
-        <p class="banner-sub">Tell us what you have in mind. Start with a free on-site estimate.</p>
+        <p class="banner-sub">{HOLIDAY_THEME ? "Book your free estimate over the holidays and be on the schedule for spring." : "Tell us what you have in mind. Start with a free on-site estimate."}</p>
       </div>
       <div class="banner-actions">
         <a href="#quote-builder" class="btn btn-primary">

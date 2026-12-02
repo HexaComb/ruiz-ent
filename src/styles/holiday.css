@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Christmas skin. Inlined by Layout.astro only when HOLIDAY_THEME is on, and
+   every rule is scoped to html.theme-christmas. Decorations are aria-hidden
+   overlays (absolutely positioned) so nothing shifts layout.
+   ========================================================================== */
+
+/* --- Palette: override tokens rather than component styles ---------------- */
+html.theme-christmas {
+  --ruiz-blue: #b91c1c;
+  --ruiz-blue-dark: #7f1d1d;
+  --bg-dark: #0f2a1f;
+  --bg-dark-deep: #0a1f17;
+  --bg-dark-elevated: #14352a;
+  --bg-dark-card: #183d30;
+  --holiday-gold: #fcd34d;
+  --holiday-gold-bright: #fbbf24;
+  --holiday-pine: #14352a;
+  --holiday-snow: #f8fafc;
+}
+
+html.theme-christmas .btn-primary { box-shadow: 0 2px 4px rgba(185, 28, 28, 0.2); }
+html.theme-christmas .btn-primary:hover { box-shadow: 0 4px 8px rgba(185, 28, 28, 0.3); }
+html.theme-christmas ::-webkit-scrollbar-track { background: var(--bg-dark-deep); }
+
+/* Top bar */
+html.theme-christmas .top-bar { background-color: var(--bg-dark-deep); }
+html.theme-christmas .holiday-topbar-line {
+  display: none;
+  color: var(--holiday-gold-bright);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  html.theme-christmas .holiday-topbar-line { display: inline; }
+}
+
+/* Hero + services ticker */
+html.theme-christmas .hero-copy-block { background: rgba(15, 42, 31, 0.88); }
+html.theme-christmas .hero-credential-bar,
+html.theme-christmas .call-link { color: var(--holiday-gold); }
+html.theme-christmas .hero-sectors-bar { background: var(--holiday-pine); }
+html.theme-christmas .sector-sep { color: var(--holiday-gold); }
+html.theme-christmas .holiday-snowflake { display: block; }
+
+/* Engineering / Public Works. Section IDs outrank Astro's per-compound scope attributes. */
+html.theme-christmas #engineering-public-works .section-title span { color: var(--holiday-gold); }
+html.theme-christmas #engineering-public-works .engineering-call { background: var(--holiday-gold); color: var(--bg-dark); }
+html.theme-christmas #engineering-public-works .engineering-call:hover { background: #fde68a; }
+html.theme-christmas #engineering-public-works :is(.engineering-call, .gallery-controls button, .gallery-track, .video-load):focus-visible { outline-color: var(--holiday-gold); }
+html.theme-christmas #engineering-public-works .gallery-controls button { border-color: var(--border-dark-strong); }
+html.theme-christmas #engineering-public-works .gallery-controls button:hover:not(:disabled) { border-color: var(--holiday-gold); }
+html.theme-christmas #engineering-public-works .gallery-media { background: var(--bg-dark-deep); border-color: var(--border-dark); }
+html.theme-christmas #engineering-public-works .gallery-slide[data-active='true'] .gallery-media { border-color: var(--holiday-gold); }
+html.theme-christmas #engineering-public-works .media-kind { color: var(--holiday-gold); }
+html.theme-christmas #engineering-public-works .gallery-hint { color: var(--text-light-muted); }
+html.theme-christmas #engineering-public-works .gallery-status { color: var(--text-light-muted); }
+html.theme-christmas #engineering-public-works .video-load { background: var(--bg-dark-deep); border-color: var(--holiday-gold); }
+
+/* Process cards + CTA band */
+html.theme-christmas .process-cta-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+/* Reviews */
+html.theme-christmas #reviews .section-title span:last-child { color: var(--holiday-gold); }
+html.theme-christmas #reviews .reviews-source a { text-decoration-color: var(--holiday-gold); }
+html.theme-christmas #reviews .reviews-source a:hover { color: var(--holiday-gold); }
+html.theme-christmas #reviews .conversation-scene { background: #fdf6e3; }
+html.theme-christmas #reviews :is(.conversation-bubble, .review-card) { border-color: #f1dfae; }
+html.theme-christmas #reviews .conversation-bubble::after { border-color: #f1dfae; }
+html.theme-christmas #reviews .review-avatar { background: #fde7c7; }
+
+/* Service area cards: accent strip cycling red / green / gold */
+html.theme-christmas #service-areas .card-surface { box-shadow: inset 0 var(--space-1) 0 var(--holiday-strip, #b91c1c); }
+html.theme-christmas #service-areas .card-surface:nth-child(3n + 2) { --holiday-strip: #15803d; }
+html.theme-christmas #service-areas .card-surface:nth-child(3n) { --holiday-strip: #f59e0b; }
+
+/* Contact / estimate form */
+html.theme-christmas #quote-builder .contact-pill-card { background: var(--bg-dark-elevated); }
+html.theme-christmas #quote-builder :is(.contact-val:hover, .trust-item) { color: var(--holiday-gold); }
+html.theme-christmas #quote-builder .type-pill.is-selected { background: #fef2f2; }
+html.theme-christmas #quote-builder :is(.form-input, .form-textarea):focus { box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15); }
+
+/* Footer */
+html.theme-christmas .site-footer { position: relative; }
+html.theme-christmas #contact :is(.footer-nav-list a, .footer-links-list a):hover,
+html.theme-christmas #contact .phone-link { color: var(--holiday-gold); }
+html.theme-christmas #contact .phone-link:hover { color: #fde68a; }
+html.theme-christmas .holiday-footer-line {
+  color: var(--holiday-gold-bright);
+  font-weight: 600;
+}
+
+/* --- String of lights under the header ------------------------------------ */
+html.theme-christmas .holiday-lights {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 58px;
+  display: flex;
+  pointer-events: none;
+}
+html.theme-christmas .site-header:has(.mobile-toggle[aria-expanded='true']) .holiday-lights { display: none; }
+html.theme-christmas .holiday-light {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+html.theme-christmas .holiday-light__wire {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 16px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--holiday-pine);
+  stroke-width: 1.6;
+}
+html.theme-christmas .holiday-light__bulb {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--bulb);
+  transform: translateX(-50%) rotate(var(--tilt));
+  transform-origin: 50% 0;
+}
+html.theme-christmas .holiday-light__socket {
+  width: 7px;
+  height: 6px;
+  background: var(--ruiz-slate);
+  border-radius: 1.5px 1.5px 0 0;
+}
+html.theme-christmas .holiday-light__glass {
+  display: block;
+  margin-top: -1px;
+  overflow: visible;
+  filter: drop-shadow(0 0 3px var(--bulb)) drop-shadow(0 0 8px var(--bulb));
+}
+html.theme-christmas .holiday-light__glow {
+  width: 30px;
+  height: 18px;
+  margin-top: calc(-1 * var(--space-1));
+  border-radius: 50%;
+  background: var(--bulb);
+  opacity: 0.55;
+  filter: blur(7px);
+}
+
+/* --- Snow ----------------------------------------------------------------- */
+/* Hosts become stacking contexts so the snow can sit behind their content. */
+html.theme-christmas :has(> .holiday-snow:not(.holiday-snow--hero)) { isolation: isolate; }
+html.theme-christmas .holiday-snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.45;
+}
+html.theme-christmas .holiday-snow--hero { z-index: 1; opacity: 1; }
+html.theme-christmas .holiday-snow--band { opacity: 0.55; }
+html.theme-christmas .holiday-snow::before,
+html.theme-christmas .holiday-snow::after {
+  content: '';
+  position: absolute;
+  inset: -240px 0 0;
+  will-change: transform;
+}
+html.theme-christmas .holiday-snow::before {
+  background-image:
+    radial-gradient(2.5px 2.5px at 20px 30px, #fff, transparent),
+    radial-gradient(3px 3px at 140px 90px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 250px 170px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 330px 50px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 90px 200px, rgba(255, 255, 255, 0.8), transparent);
+  background-size: 360px 240px;
+  animation: holiday-snowfall 16s linear infinite;
+}
+html.theme-christmas .holiday-snow::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 60px 40px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 170px 120px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 110px 210px, rgba(255, 255, 255, 0.65), transparent);
+  background-size: 220px 240px;
+  animation: holiday-snowfall 26s linear infinite;
+}
+@keyframes holiday-snowfall {
+  from { transform: translateY(0); }
+  to { transform: translateY(240px); }
+}
+
+/* --- Snowdrifts on the ticker and footer --------------------------------- */
+html.theme-christmas .holiday-snowdrift {
+  position: absolute;
+  inset: -14px 0 auto;
+  width: 100%;
+  height: 22px;
+  display: block;
+  color: var(--holiday-snow);
+  pointer-events: none;
+}
+
+/* --- Greeting band ------------------------------------------------------- */
+html.theme-christmas .holiday-greeting {
+  overflow: hidden;
+  background: #8f1d1d;
+  color: #ffffff;
+}
+html.theme-christmas .holiday-garland {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 34px;
+  display: block;
+  pointer-events: none;
+}
+html.theme-christmas .holiday-greeting__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+  padding-block-start: var(--space-4);
+}
+html.theme-christmas .holiday-greeting__script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.25rem, 7vw, 4.875rem);
+  line-height: 1;
+  color: var(--holiday-gold);
+}
+html.theme-christmas .holiday-greeting__copy {
+  flex: 1 1 22rem;
+  max-width: 29rem;
+}
+html.theme-christmas .holiday-greeting__copy p {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #fde7e7;
+}
+html.theme-christmas .holiday-greeting__link {
+  align-self: flex-start;
+  color: var(--holiday-gold);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(252, 211, 77, 0.5);
+}
+html.theme-christmas .holiday-greeting__link:hover { border-bottom-color: var(--holiday-gold); }
+
+/* --- Holly on the services heading rule --------------------------------- */
+html.theme-christmas #our-services .section-header { position: relative; }
+html.theme-christmas .holiday-holly {
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--space-1));
+  display: flex;
+  padding-inline: var(--space-1);
+  background: var(--bg-light);
+  transform: translateX(-50%);
+}
+
+/* --- Bows on the process cards ------------------------------------------ */
+html.theme-christmas .holiday-bow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+}
+
+/* --- Ornaments in the reviews section ----------------------------------- */
+html.theme-christmas .holiday-ornaments {
+  position: absolute;
+  top: 0;
+  right: 7%;
+  z-index: -1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  pointer-events: none;
+}
+html.theme-christmas .holiday-ornament {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+html.theme-christmas .holiday-ornament__string {
+  width: 1px;
+  height: var(--drop);
+  background: #94a3b8;
+}
+html.theme-christmas .holiday-ornament__cap {
+  width: 10px;
+  height: 7px;
+  background: #cbd5e1;
+  border-radius: 2px 2px 0 0;
+}
+html.theme-christmas .holiday-ornament__ball {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 8%, var(--color) 30%, var(--dark) 100%);
+  box-shadow: 0 0 22px var(--glow);
+}
+@media (max-width: 767px) {
+  html.theme-christmas .holiday-ornaments {
+    right: 4%;
+    transform: scale(0.65);
+    transform-origin: top right;
+  }
+}
+
+/* --- Motion ------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-christmas .holiday-light__bulb {
+    animation: holiday-twinkle 3s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+}
+@keyframes holiday-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-christmas .holiday-snow::before,
+  html.theme-christmas .holiday-snow::after { animation: none; }
+}

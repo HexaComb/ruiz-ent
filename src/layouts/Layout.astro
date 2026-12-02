@@ -6,6 +6,8 @@ import FloatingCallButton from '../components/FloatingCallButton.astro';
 import { siteUrl, canonicalPath, organizationSchema, serializeSchema } from '../lib/seo';
 import '../styles/global.css';
 import '../styles/trade-motion.css';
+import { HOLIDAY_THEME } from '../lib/holiday';
+import holidayCss from '../styles/holiday.css?raw';
 
 interface Props {
   title?: string;
@@ -32,7 +34,7 @@ const schema = { "@context": "https://schema.org", "@graph": [organizationSchema
 ---
 
 <!doctype html>
-<html lang="en" data-analytics-path={noindex ? "/" : pagePath}>
+<html lang="en" class={HOLIDAY_THEME ? "theme-christmas" : undefined} data-analytics-path={noindex ? "/" : pagePath}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -104,6 +106,8 @@ const schema = { "@context": "https://schema.org", "@graph": [organizationSchema
     <!-- Preconnect Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {HOLIDAY_THEME && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" />}
+    {HOLIDAY_THEME && <style is:inline set:html={holidayCss} />}
 
     <!-- JSON-LD Structured Data -->
     {!noindex && <script type="application/ld+json" set:html={serializeSchema(schema)} />}
@@ -112,13 +116,13 @@ const schema = { "@context": "https://schema.org", "@graph": [organizationSchema
     <!-- Skip to main content for accessibility -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <Header />
+    <Header holiday={HOLIDAY_THEME} />
 
     <main id="main-content">
       <slot />
     </main>
 
-    <Footer />
+    <Footer holiday={HOLIDAY_THEME} />
     <FloatingCallButton />
 
     <script>

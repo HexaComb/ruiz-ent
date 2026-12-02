@@ -1,5 +1,7 @@
 ---
 import Section from './Section.astro';
+import { HOLIDAY_THEME } from '../lib/holiday';
+import HolidaySnow from './holiday/HolidaySnow.astro';
 import DeferredVideoPoster from './DeferredVideoPoster.astro';
 import type { ImageMetadata } from 'astro';
 const posters = import.meta.glob<{ default: ImageMetadata }>('../../public/images/engineering/flow/poster-*.webp', { eager: true });
@@ -57,6 +59,7 @@ const galleries = [
 ---
 
 <Section id="engineering-public-works" variant="dark" ariaLabelledby="engineering-heading">
+  {HOLIDAY_THEME && <HolidaySnow />}
   <div class="engineering-intro grid-2">
     <div class="stack stack--lg">
       <h2 id="engineering-heading" class="section-title on-dark">Engineering/<wbr /><span>Public Works</span></h2>
