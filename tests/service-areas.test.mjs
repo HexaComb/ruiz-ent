@@ -21,7 +21,7 @@ test('each service area has individual editorial content and an official plannin
     assert.ok(area.planning.length > 200);
     assert.ok(area.resource.text.length > 200);
     assert.equal(area.checklist.length, 3);
-    assert.equal(area.questions.length, area.slug === 'kingsburg' ? 4 : 2);
+    assert.equal(area.questions.length, ['kingsburg', 'fresno'].includes(area.slug) ? 4 : 2);
     assert.ok(new URL(area.resource.url).hostname.endsWith('.gov') || new URL(area.resource.url).hostname === 'www.fowlercity.org');
     assert.equal(serviceAreaPath(area.slug), `/service-areas/${area.slug}/`);
   }
@@ -49,4 +49,15 @@ test('city pages keep visitors on-page for estimates and prioritize Kingsburg pr
   const form = fs.readFileSync(new URL('../src/components/QuoteBuilder.astro', import.meta.url), 'utf8');
   assert.match(form, /data-service-city=\{defaultCity\.toLowerCase\(\)\}/);
   assert.match(form, /value=\{defaultCity\}/);
+});
+
+test('Fresno answers estimate questions and is linked from both directories', () => {
+  const fresno = serviceAreas.find(area => area.slug === 'fresno');
+  assert.match(fresno.title, /Fresno Concrete Contractor/);
+  const questions = fresno.questions.map(item => item.question).join(' ');
+  for (const topic of ['driveway', 'patio', 'masonry', 'sidewalk']) assert.ok(questions.includes(topic));
+  for (const directory of ['services', 'service-areas']) {
+    const source = fs.readFileSync(new URL('../src/pages/' + directory + '/index.astro', import.meta.url), 'utf8');
+    assert.ok(source.includes('href="/service-areas/fresno/"'));
+  }
 });

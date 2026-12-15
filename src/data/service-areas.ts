@@ -21,17 +21,19 @@ export const serviceAreas = [
   },
   {
     slug: 'fresno', name: 'Fresno',
-    title: 'Fresno Concrete & Masonry | Ruiz Family Enterprises',
-    description: 'Concrete flatwork, patios, driveways and masonry services in Fresno, CA. Discuss residential or commercial work with Ruiz Family Enterprises.',
-    summary: 'Concrete and masonry for residential, commercial and site-improvement scopes.',
-    intro: 'Ruiz Family Enterprises serves Fresno with concrete flatwork, masonry and general engineering services. Whether the project is at a home or an operating business, tell us what you are building and which parts of the property need to stay accessible during the work.',
-    planningTitle: 'Separate the work area from the access you need',
-    planning: 'A driveway replacement, commercial concrete pad or walkway can affect more than the surface being built. Mark vehicle entrances, pedestrian routes and delivery access on your plan. If a scope reaches a public sidewalk or curb, identify that boundary early so the appropriate city requirements can be checked before scheduling.',
-    checklist: ['Plans or a sketch showing the concrete or masonry work limits', 'Business access, deliveries or parking that must be coordinated', 'Existing surfaces to remove and the desired finish or materials'],
+    title: 'Fresno Concrete Contractor | Ruiz Family Enterprises',
+    description: 'Planning a driveway, stamped patio, block wall or commercial concrete project in Fresno, CA? Request a free on-site estimate from Ruiz Family Enterprises.',
+    summary: 'Driveways, patios, masonry and commercial concrete in Fresno.',
+    intro: 'Replacing a driveway, adding a backyard patio or planning work at a Fresno business? Our family handles concrete, masonry and general engineering projects. We’ll walk the site with you, review access and drainage, and discuss finishes for your free estimate.',
+    planningTitle: 'Where will the new concrete meet the old?',
+    planning: 'For a driveway replacement, show us where the garage floor meets the driveway and where the driveway crosses the sidewalk. For a patio, point out door thresholds, downspouts and places where water collects. These details help us plan the slope, discuss removal and decide how to connect the new work to existing surfaces.',
+    checklist: ['Your Fresno project address and rough dimensions of the work area', 'Photos of the existing surface, street access and narrowest gate', 'A finish you like and any parking, foot traffic or deliveries to keep open'],
     resource: { title: 'City of Fresno Building and Safety', url: 'https://www.fresno.gov/planning/building-and-safety/', text: 'Fresno provides building forms, permit and application status through Accela, and inspection resources. City of Fresno and Fresno County use separate building departments. A Fresno mailing address alone does not establish which one handles the property, so confirm jurisdiction before choosing a permit process.' },
     questions: [
-      { question: 'Do you discuss commercial concrete work in Fresno?', answer: 'Yes. Our published services include commercial flatwork and concrete equipment pads alongside residential concrete and masonry. Send the plans, intended use and access constraints so we can review the scope.' },
-      { question: 'What if the work is beside a public sidewalk?', answer: 'Include photos showing the property edge, sidewalk and curb. Ask the appropriate department which approvals apply to that exact work; a private-property improvement and work in a public area may follow different processes.' }
+      { question: 'What affects the cost of a concrete driveway in Fresno?', answer: 'Two driveways of the same size can involve different work. Removing old concrete, preparing the base, widening an entrance and matching an existing finish all affect the estimate. Tell us if you plan to park an RV or heavier vehicle on the new pad.' },
+      { question: 'Can I compare stamped concrete and a broom finish for my patio?', answer: 'Yes. A broom finish gives the surface a fine, linear texture. Stamping adds a pattern and can include color. Bring a photo of a finish you like so we can compare options for your patio, including the paths between the house, yard and pool.' },
+      { question: 'What should I share for a commercial concrete or masonry estimate?', answer: 'Send the site plan or a sketch showing the pads, sidewalks or block walls you need. Mark delivery routes and entrances that must stay open. For a wall, include the approximate length and height and tell us whether it will hold back soil.' },
+      { question: 'What if my driveway meets a public sidewalk in Fresno?', answer: 'Include a photo showing the driveway apron, sidewalk and curb. Tell us which sections you want to replace. Use the City of Fresno resource above to confirm who handles the property and ask which approvals apply before scheduling work.' }
     ]
   },
   {

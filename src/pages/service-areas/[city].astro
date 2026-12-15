@@ -38,7 +38,7 @@ const structuredData = [
         </ol>
       </nav>
       <p class="city-eyebrow">Ruiz Family Enterprises · {area.name}, California</p>
-      <h1 id="city-heading" class="section-title on-dark">{area.slug === 'kingsburg' ? 'Concrete contractor' : 'Concrete & masonry'}<br />in {area.name}, CA</h1>
+      <h1 id="city-heading" class="section-title on-dark">{(area.slug === 'kingsburg' || area.slug === 'fresno') ? 'Concrete contractor' : 'Concrete & masonry'}<br />in {area.name}, CA</h1>
       <p class="section-subtitle on-dark">{area.intro}</p>
       <div class="cluster">
         <a href="#quote-builder" class="btn btn-primary">Request a free on-site estimate</a>
