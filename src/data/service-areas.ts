@@ -68,11 +68,11 @@ export const serviceAreas = [
     questions: [
       {
         question: 'Can I replace part of my concrete driveway in Visalia?',
-        answer: 'A photo of the entire driveway helps us see where the damaged section sits. Include a close-up of any cracks or uneven edges. During the on-site visit, ask us to compare removing that section with replacing the full driveway, including haul-away and how the new finish would look next to the existing concrete.'
+        answer: 'Partial replacement may make sense if the damage is confined to one section and the surrounding concrete is in good condition. Show us any cracks, uneven edges or pooling water. At the on-site visit, we can compare removal and haul-away costs for both options and discuss how new concrete may look beside the older surface.'
       },
       {
         question: 'How do I plan a stamped concrete patio with steps?',
-        answer: 'Mark the table and chairs on the ground, then pull the chairs back and walk the route from the door to the yard. Note where steps would interrupt that path. Bring a photo of the stamped pattern you like and ask how it would line up with the step edges and nearby paving.'
+        answer: 'Mark the table footprint with tape or chalk, then set out chairs and pull them back. Walk the route from the door to the yard. Note where steps would interrupt that path. Bring a photo of the stamped pattern you like and ask how it would line up with the step edges and nearby paving.'
       }
     ]
   },
