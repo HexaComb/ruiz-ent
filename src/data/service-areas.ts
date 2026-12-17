@@ -53,17 +53,27 @@ export const serviceAreas = [
   },
   {
     slug: 'visalia', name: 'Visalia',
-    title: 'Visalia Concrete & Masonry | Ruiz Family Enterprises',
-    description: 'Plan a patio, pool deck, driveway or masonry project in Visalia, CA. Ruiz Family Enterprises offers concrete and masonry with free on-site estimates.',
+    title: 'Concrete Driveways & Patios in Visalia, CA | Ruiz Family Enterprises',
+    description: 'Planning a concrete driveway, stamped patio or new steps in Visalia? Compare options for removal, layout and finishes. Request a free on-site estimate from Ruiz.',
     summary: 'Bring your outdoor layout, finish ideas and project documents together.',
-    intro: 'Ruiz Family Enterprises serves Visalia property owners with concrete and masonry specialties, including patios, porches, pool decks, driveways and walls. Our family team also discusses commercial, industrial and custom scopes. Start with what the area needs to do and the finish you want to see.',
-    planningTitle: 'Connect the finish to the way you use the space',
-    planning: 'When planning a patio or pool deck, show where people walk, where furniture will sit and how the new surface connects to doors, steps and existing paving. Reference photos can help explain a stamped-concrete or masonry finish, but dimensions, drainage and access are also needed to discuss a site-specific estimate.',
-    checklist: ['A layout of the proposed surface and nearby doors, steps or pool edges', 'Finish reference photos and approximate project dimensions', 'Any existing plans, review comments or documents for the same scope'],
+    intro: 'Need a wider driveway or a patio with room for a table and a clear path to the back door? Ruiz Family Enterprises builds concrete driveways, patios, steps and masonry walls in Visalia. We can look at the existing surface with you and discuss what to keep, what to remove and how the new work will connect.',
+    planningTitle: 'What affects a concrete driveway or patio estimate?',
+    planning: 'Two patios of the same size can involve different work. One may have open access from the street. Another may require removing an old slab and moving debris through a narrow side gate. For a driveway replacement, point out where water collects and where the new concrete needs to meet the garage, sidewalk or curb.',
+    checklist: [
+      'Approximate length and width of the new concrete, plus the size of any section you want removed',
+      'Photos of the route from the street to the work area, including the narrowest gate or opening',
+      'Door thresholds, patio steps, drains and any pool edges or walls you want to keep'
+    ],
     resource: { title: 'City of Visalia Permit Counter', url: 'https://www.visalia.gov/224/Permit-Counter', text: 'Visalia’s Permit Counter explains plan-submission options and links to the city’s Accela resources for application status and corrections. Use the current submission instructions when assembling documents, and keep review comments with the latest version of your plans so everyone is discussing the same scope.' },
     questions: [
-      { question: 'Can I ask about stamped concrete for a Visalia patio?', answer: 'Yes. Stamped concrete, patios, porches and pool decks are part of our concrete service list. Bring finish references and explain how you use the area so we can discuss the project rather than just a pattern.' },
-      { question: 'What should I send if I already have plans?', answer: 'Share the latest drawings, the project location and any review comments that affect the concrete or masonry scope. Tell us which parts of the work you want included in the estimate.' }
+      {
+        question: 'Can I replace part of my concrete driveway in Visalia?',
+        answer: 'Partial replacement may make sense if the damage is confined to one section and the surrounding concrete is in good condition. Show us any cracks, uneven edges or pooling water. At the on-site visit, we can compare removal and haul-away costs for both options and discuss how new concrete may look beside the older surface.'
+      },
+      {
+        question: 'How do I plan a stamped concrete patio with steps?',
+        answer: 'Mark the table footprint with tape or chalk, then set out chairs and pull them back. Walk the route from the door to the yard. Note where steps would interrupt that path. Bring a photo of the stamped pattern you like and ask how it would line up with the step edges and nearby paving.'
+      }
     ]
   },
   {
